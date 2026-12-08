@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "p=0 is outside Question 1.10. p=1 is a separate branch.",
+      "clause": "positive-cycle-count",
+      "conclusion": "The same classification holds for each admissible p.",
+      "definitions": "p counts distinct components, not vertices.",
+      "dependencies": "Question 1.10 at arXiv:2611.10196v1.",
+      "hypotheses": "p is positive and the attachment count is fixed to two.",
+      "nonvacuity": "Every positive p is covered by one of the three branches.",
+      "quantifiers": "Universal over positive natural p.",
+      "scope_and_credit": "The four cited authors asked the two-parameter question. This review fixes s=2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lengths 0, 1 and 2 are excluded by the source's cycle convention.",
+      "clause": "common-directed-length",
+      "conclusion": "The representation includes every disjoint family of p directed L-cycles up to indexing.",
+      "definitions": "The first coordinate selects a cycle and the second gives its directed cyclic order.",
+      "dependencies": "Definitions 1.1, 1.4 and 1.5 and Question 1.10.",
+      "hypotheses": "The feasibility predicate requires 3 ≤ L, so predecessor and successor are distinct.",
+      "nonvacuity": "The cyclic representation exists for each L≥3 and p>0.",
+      "quantifiers": "p components all share one length L.",
+      "scope_and_credit": "Question 1.9 instead varies p.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bounds are inclusive. The two distinct positive magnitudes force n≥2.",
+      "clause": "consecutive-labels",
+      "conclusion": "The offset bijection is equivalent to the required actual label bijection.",
+      "definitions": "Fintype.card of the product is pL. Offsets become actual labels by adding n.",
+      "dependencies": "Definition 1.5 and the text after Definition 1.2.",
+      "hypotheses": "The base has a consecutive DDM labeling by 1 through n.",
+      "nonvacuity": "An edgeless base labeled 1 through n has weight zero at every vertex.",
+      "quantifiers": "One base order n and one global label bijection are existentially quantified for each feasible L.",
+      "scope_and_credit": "The choice of edgeless base realizes the existential order and the lower bound still covers every base.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Distinct predecessor and successor labels make zero internal weight impossible in these cycles.",
+      "clause": "internal-weight",
+      "conclusion": "The formula is exactly the signed internal weight under Definition 1.1.",
+      "definitions": "Fin arithmetic is cyclic. The shared offset n cancels in the weight difference.",
+      "dependencies": "Definition 1.1 fixes the incoming-minus-outgoing sign, and Definition 1.4 uses that signed weight to orient the cross arcs.",
+      "hypotheses": "The labels are injective and L≥3.",
+      "nonvacuity": "The target still uses the general zero-erasure convention of Definition 1.4.",
+      "quantifiers": "The weight applies to each cycle vertex.",
+      "scope_and_credit": "Positive weight contributes an arc into the base vertex. Negative weight contributes an arc out of it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Labels may be nonconsecutive, as in the paper's {2,4} and {1,3} witnesses.",
+      "clause": "attachment-count",
+      "conclusion": "The exact set of base vertices touched has cardinality two.",
+      "definitions": "Absolute nonzero weight is the assigned base label under zero shift.",
+      "dependencies": "Definition 1.4 selects the base label by weight magnitude, and Definition 1.5 counts the distinct base vertices incident to a cross arc.",
+      "hypotheses": "Every magnitude lies in the range of the consecutive base labels.",
+      "nonvacuity": "The octagon and the pair of quadrilaterals exhibit two attachment magnitudes.",
+      "quantifiers": "The cardinality counts distinct attachment labels across all components.",
+      "scope_and_credit": "The shift parameter is zero in Definition 1.5. The attachment indices remain free.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The actual labels also accommodate differing signed side counts, as in the five- and seven-triangle seeds.",
+      "clause": "balance",
+      "conclusion": "Equal signed-side sums preserve zero weight at each affected base vertex.",
+      "definitions": "The terms are n plus the offset, the actual consecutive labels.",
+      "dependencies": "Definitions 1.1, 1.4 and 1.5, Theorem 1.7 and the pinned WeightedSum correspondence.",
+      "hypotheses": "The original base's weights are zero and cross arcs cancel each cycle vertex's internal weight.",
+      "nonvacuity": "The pinned weighted-sum theorem proves both directions of the attachment equivalence.",
+      "quantifiers": "Balance is required for each attachment magnitude across the whole ornament.",
+      "scope_and_credit": "The sums balance globally. Per-cycle balance is unnecessary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p=1 excludes 3–7. p=2 and p=3 give 4. p=4 gives 3. p=5 and p=7 seed both odd residue classes. p≡2 mod 4 gives 4.",
+      "clause": "minimum",
+      "conclusion": "The proposition gives attainment and the optimal lower bound.",
+      "definitions": "The candidate is 8 for p=1, 3 for positive multiples of four or odd p≥5, and 4 for every remaining positive p.",
+      "dependencies": "TrureTuring 16ce4fe3b8422b0542e46736327f4bcae9168545, twoNode_minimum_lengths.",
+      "hypotheses": "No second parameter restriction is imposed apart from s=2.",
+      "nonvacuity": "The fixed proof constructs an octagon, a quadrilateral pair with repeatable blocks, and four-, five- and seven-triangle seeds.",
+      "quantifiers": "For each positive p, the candidate belongs to the feasible set and is no larger than every element.",
+      "scope_and_credit": "The paper gives the exact p=4 case and p=1,2 attainments. The fixed theorem gives the full classification including the matching exclusions and odd triangle constructions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ac1d1ec1624644166e4bca3fbe6f9759868c7eab96392acb3874e132763ae4d4",
+  "repository": "lean4human/L4H-20261208-031937-C9E1-DDMOGExactlyTwoAttachmentVerticesMinimumCycleLength",
+  "reviewer_operation": "site-review-ml4fmvVnsITf1skKzfpP9fdQCkH_oei7y2L4fZr8G7Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the frozen manuscript's full mathematical statement and assumptions for Question 1.10 at s=2. Both finite-base realizability and the lower bound on all admissible bases follow from the weighted-sum correspondence. The answer specifies a minimum and requires its attainment in each of the three exhaustive p branches. The literature credits partial results at this scope and the pinned upstream theorem gives the complete classification.",
+  "source_digest": "c2001a5883d7bce826627204fbe7abb9ff0925e7309bc2811b14b549ac6fbe0c",
+  "target_id": "proposition"
+}
