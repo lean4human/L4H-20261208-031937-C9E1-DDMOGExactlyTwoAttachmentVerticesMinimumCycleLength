@@ -24,6 +24,30 @@
           "value": "该公式刻画恰用两个连接点时哪些循环个数可以用三角形实现，并确定每个正整数循环个数所需的最短公用长度。"
         }
       },
+      "review": {
+        "boundary_cases": "p=0 is excluded and L≥3. At p=1 the minimum is 8, at p=2 and 3 it is 4, and at p=4,5,7 it is 3. Positive multiples of four and both odd classes at or above five use triangle block extensions. Counts congruent to two modulo four exclude triangles.",
+        "correspondence": {
+          "conclusion": "The exact piecewise length is attained and is no greater than any feasible common length for the same p.",
+          "correspondence": "Represent cycle vertices by Fin p × Fin L. The internal weight is the cyclic predecessor offset minus the successor offset. Nonzero magnitudes name the base vertices. The joined weights vanish precisely when actual labels balance on the two sides for every magnitude. An edgeless DDM base realizes any admissible order.",
+          "definitions": "Definitions 1.1–1.2 give the signed weight and the consecutive DDM labeling. Definitions 1.4–1.5 give the unshifted weighted sum, consecutive ornament labels and attachment count.",
+          "hypotheses": "p is positive, the cycles are directed and pairwise disjoint, L≥3, and there are exactly two attachment vertices in some finite oriented DDM base. The base order is existential and unrestricted apart from admissibility.",
+          "reviewer": "site-review-ml4fmvVnsITf1skKzfpP9fdQCkH_oei7y2L4fZr8G7Y",
+          "scope": "The specialization fixes s=2 and keeps all positive p. The fixed theorem proves this full restriction.",
+          "source_statement": "Question 1.10 at arXiv:2611.10196v1 asks for the minimum common L for positive p and s. The frozen statement fixes s=2 and gives an exact candidate for all positive p."
+        },
+        "dependencies": "The frozen target imports Mathlib and does not assume any solution. The proof uses the fixed TrureTuring weighted-sum equivalence and twoNode_minimum_lengths.",
+        "domains": "Natural p, L and base order n, integer offsets and weights. Labels cover 1…n on the base and n+1…n+pL on the ornament. Attachment labels are two distinct positive magnitudes bounded by n.",
+        "evidence": {
+          "audit_sha256": "e01f9f4e8c8ae8af35ed1fcd8cc2a1742b644e4b59f071e2fea5b019f653b1dc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ac1d1ec1624644166e4bca3fbe6f9759868c7eab96392acb3874e132763ae4d4"
+        },
+        "nonvacuity": "The octagon, quadrilateral pair, and four-, five- and seven-triangle seeds with balanced translated blocks supply a witness for every positive cycle count.",
+        "preparer": "site-publication-00def1e03ae68c9e4a45c9e2ac417f0ed4fa2b41",
+        "reviewer": "site-review-ml4fmvVnsITf1skKzfpP9fdQCkH_oei7y2L4fZr8G7Y",
+        "source_sha256": "c2001a5883d7bce826627204fbe7abb9ff0925e7309bc2811b14b549ac6fbe0c",
+        "target_digest": "c1a4dfd26797da6827001215460afb5de1a249a544bcc4cfd2511696ec592f03"
+      },
       "source": {
         "authors": [
           "Roza Aceska",
@@ -37,7 +61,7 @@
         "revision": "00def1e03ae68c9e4a45c9e2ac417f0ed4fa2b41",
         "sha256": "c2001a5883d7bce826627204fbe7abb9ff0925e7309bc2811b14b549ac6fbe0c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c1a4dfd26797da6827001215460afb5de1a249a544bcc4cfd2511696ec592f03"
     }
   }
